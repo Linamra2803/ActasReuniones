@@ -1,0 +1,264 @@
+/* === ESTILOS GENERALES === */
+body {
+    background: linear-gradient(135deg, #e8eef7, #d4d9e6);
+    font-family: "Segoe UI", sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Contenedor general */
+.container {
+    max-width: 980px;
+    margin: 10px auto;
+    padding: 20px;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Título principal */
+.titulo {
+    text-align: center;
+    margin-bottom: 15px;
+    margin-top: 0; 
+    font-size: 34px;
+    color: #1c294a;
+    font-weight: 700;
+    text-shadow: 1px 2px 6px rgba(0,0,0,0.1);
+}
+
+/* === TARJETAS PRINCIPALES === */
+.card {
+    background: white;
+    margin-bottom: 28px;
+    padding: 25px 30px;
+    border-radius: 16px;
+    box-shadow: 0px 6px 16px rgba(0,0,0,0.10);
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: scale(1.01);
+}
+
+/* Subtítulos */
+.subtitulo {
+    font-size: 22px;
+    color: #2e3d65;
+    font-weight: 700;
+    margin-bottom: 15px;
+    border-left: 4px solid #287bff;
+    padding-left: 10px;
+}
+
+.subtitulo2 {
+    margin-top: 20px;
+    font-size: 17px;
+    color: #3b4565;
+    font-weight: 600;
+}
+
+/* === GRID DE DOS COLUMNAS === */
+.grid-dos-columnas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    
+}
+
+.input-group.full {
+    grid-column: span 2;
+    font-size: 14px;
+}
+
+/* === CAMPOS === */
+label {
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+input, textarea {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #bfc7d8;
+    font-size: 14px;
+    background: #f7f9fc;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+input:focus, textarea:focus {
+    border-color: #287bff;
+    box-shadow: 0px 0px 6px rgba(40,123,255,0.4);
+    outline: none;
+}
+
+/* === FIRMA === */
+#signature-pad {
+    border: 2px dashed #287bff;
+    width: 100%;
+    height: 190px;
+    border-radius: 6px;
+    background: white;
+}
+
+/* === BOTONES === */
+.btn-principal  {
+    background: linear-gradient(135deg, #287bff, #1d5ed8);
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    transition: 0.2s;
+    align-items: center; 
+    display: block;
+    width: fit-content; 
+    margin-top: 2px;
+    
+}
+
+.btn-principal:hover {
+    background: linear-gradient(135deg, #1d5ed8, #154bb0);
+    transform: scale(1.02);
+}
+
+.btn-secundario {
+    background: #6c7a91;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.2s;
+    display: block;
+    width: fit-content; 
+    margin-top: 9px;
+    
+}
+
+.btn-secundario:hover {
+    background: #5a667a;
+}
+
+.btn-terminar {
+    background: red;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.2s;
+    display: block;
+    width: fit-content; 
+    margin-top: 9px;
+    margin: 15px auto;
+    text-decoration: none;
+    
+}
+
+.btn-terminar:hover {
+    background: #ae140e;
+}
+
+/* Botón limpiar firma */
+.btn-warning {
+    margin-top: 9px;
+    background: #ffc107;
+    color: #333;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 42%;
+    font-weight: bold;
+    display: block;
+    margin: 15px auto;
+    width: fit-content; 
+}
+
+/* Lista de asistentes */
+.lista-asistentes {
+    list-style: none;
+    padding: 0;
+}
+
+.lista-asistentes li {
+    background: #e8ecf5;
+    padding: 10px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #2d3550;
+    border-left: 4px solid #287bff;
+}
+
+/* Botón descargar */
+.btn-descargar {
+    margin-top: 15px;
+    background: #28a745;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.2s;
+    display: block;
+    margin: 15px auto;
+    width: fit-content; 
+}
+
+.btn-descargar:hover {
+    background: #218838;
+}
+
+/* RESPONSIVE */
+@media (max-width: 440px) {
+    .grid-dos-columnas {
+        grid-template-columns: 1fr;
+    }
+    .input-group.full {
+        grid-column: span 1;
+    }
+     .titulo {
+        font-size: 20px;
+    }
+
+    .subtitulo {
+        font-size: 16px;
+    }
+
+    input, textarea {
+        font-size: 12px;
+    }
+
+    .btn-principal, .btn-secundario {
+        font-size: 13px;
+        padding: 10px;
+    }
+
+    .btn-warning {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}

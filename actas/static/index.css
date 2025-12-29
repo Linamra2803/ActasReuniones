@@ -1,0 +1,89 @@
+.custom-card {
+    max-width: 480px;
+    width: 100%;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Estilo general de etiquetas */
+form .form-label {
+    font-weight: 600;
+}
+
+/* Botón */
+button.btn-primary {
+    font-size: 1.1rem;
+    padding: 10px;
+}
+body {
+     background: #d4dce9;
+     font-family: "Segoe UI", sans-serif;
+}
+
+.card {
+    border-radius: 18px;
+    border: none;
+}
+
+h2 {
+    font-weight: 700;
+    color: #333;
+}
+
+label {
+    font-weight: 600;
+}
+
+.btn-primary {
+    background-color: #0069d9;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background-color: #0053b3;
+}
+
+.header-bar {
+    background: #024b94;
+    padding: 1.2rem;
+    color: white;
+    text-align: center;
+    font-size: 2.9rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    }
+
+@media (max-width: 380px) {
+
+    .header-bar {
+        font-size: 1.6rem;
+        padding: 1rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        text-align: center;
+    }
+
+    .custom-card {
+        padding: 15px;
+        border-radius: 8px;
+    }
+
+    label {
+        font-size: 0.95rem;
+    }
+
+    input, select, textarea {
+        font-size: 1rem !important;
+    }
+
+    .btn-primary {
+        font-size: 1rem;
+        padding: 12px;
+    }
+}

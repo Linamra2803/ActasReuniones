@@ -1,0 +1,73 @@
+/* Fondo suave */
+body {
+    background: #FFE4E1;
+}
+
+/* Card principal */
+.card {
+    border-radius: 18px;
+    overflow: hidden;
+    border: none;
+    background: #ffffffcc;
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+/* Sombra moderna */
+.card.shadow-lg {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Títulos */
+h2 {
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+/* Texto descriptivo */
+p.text-muted {
+    font-size: 0.95rem;
+}
+
+/* Caja de datos */
+.alert-info {
+    border-radius: 12px;
+    background-color: #e9f6ff;
+    border: 1px solid #b8e0ff;
+    font-size: 0.9rem;
+}
+
+/* Imagen QR */
+img {
+    max-width: 240px;
+    margin: 15px auto;
+    display: block;
+    border-radius: 10px !important;
+}
+
+/* Botón */
+.btn-primary {
+    background-color: #0056d6;
+    border:none;
+    padding: 12px;
+    font-size: 1rem;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #003f9e;
+    transform: translateY(-2px);
+}
+
+/* Animación suave de aparición */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

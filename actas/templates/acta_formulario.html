@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0" >
+        <title>Acta de Reunión</title>
+
+        <!-- CSS personalizado -->
+        <link rel="stylesheet" href="{{ url_for('static', filename='formularios.css') }}">
+
+        <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.0.0/dist/signature_pad.umd.min.js"></script>
+    </head>
+
+    <body>
+
+        <div class="container">
+
+            <h1 class="titulo">Acta de Reunión</h1>
+
+            <!-- Sección información de la reunión -->
+            <section class="card">
+                <h2 class="subtitulo">Información de la Reunión</h2>
+
+                <form action="/guardar_info_reunion/{{ reunion_id }}" method="POST" class="grid-dos-columnas">
+
+                    <div class="input-group full">
+                        <label>Temas tratados</label>
+                        <textarea name="temas" rows="3"></textarea>
+                    </div>
+
+                    <div class="input-group full">
+                        <label>Desarrollo de la reunión</label>
+                        <textarea name="desarrollo" rows="4"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-secundario">Guardar información</button>
+                </form>
+            </section>
+
+            <!-- Sección asistencia -->
+            <section class="card">
+                <h2 class="subtitulo">Registrar Asistencia</h2>
+
+                <form action="/registrar_asistencia/{{ reunion_id }}" method="POST" class="grid-dos-columnas">
+
+                    <div class="input-group">
+                        <label>Nombres y apellidos</label>
+                        <input type="text" name="nombre" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Institución / Entidad</label>
+                        <input type="text" name="entidad" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Área</label>
+                        <input type="text" name="area" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Cargo</label>
+                        <input type="text" name="cargo" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Teléfono</label>
+                        <input type="text" name="telefono">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Correo</label>
+                        <input type="email" name="correo" required>
+                    </div>
+
+                    <div class="input-group full">
+                        <label>Firma</label>
+                        <canvas id="signature-pad"></canvas>
+
+                        <button type="button" id="clear" class="btn-warning">Borrar firma</button>
+                        <input type="hidden" name="firma" id="firmaInput">
+                    </div>
+
+                    <button type="submit" class="btn-principal" onclick="guardarFirma()">
+                    Registrar Asistencia
+                    </button>
+
+                </form>
+            </section>
+
+            <!-- Sección información registrada -->
+            <section class="card info-section">
+                <h2 class="subtitulo">Información Registrada</h2>
+
+                <p><strong>Temas tratados:</strong> {{ reunion.temas }}</p>
+                <p><strong>Desarrollo:</strong> {{ reunion.desarrollo }}</p>
+
+                <h2 class="subtitulo">Asistentes</h2>
+
+                <ul class="lista-asistentes">
+                    {% for a in asistentes %}
+                    <li>{{ a.nombre }} - {{ a.entidad }} - {{ a.area }} - {{ a.cargo }}</li>
+                    {% endfor %}
+                </ul>
+
+                <a href="/descargar_acta/{{ reunion_id }}" class="btn-descargar">Descargar Acta</a>
+            </section>
+
+            <a href="/" class="btn-terminar">Terminar reunión</a>
+        </div>
+
+        <script>
+            const canvas = document.getElementById('signature-pad');
+            const signaturePad = new SignaturePad(canvas);
+
+            function resizeCanvas() {
+                const ratio = Math.max(window.devicePixelRatio || 1, 1);
+                canvas.width = canvas.offsetWidth * ratio;
+                canvas.height = 200 * ratio;
+                canvas.getContext("2d").scale(ratio, ratio);
+                signaturePad.clear();
+            }
+            window.onresize = resizeCanvas;
+            resizeCanvas();
+
+            document.getElementById("clear").addEventListener("click", function () {
+                signaturePad.clear();
+            });
+
+            function guardarFirma() {
+                if (!signaturePad.isEmpty()) {
+                    const data = signaturePad.toDataURL("image/png");
+                    document.getElementById("firmaInput").value = data;
+                }
+            }
+        </script>
+    </body>
+</html>
